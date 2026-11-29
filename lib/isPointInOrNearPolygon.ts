@@ -40,5 +40,7 @@ export const isPointInOrNearPolygon = (params: {
 
   // Check distance to the polygon boundary
   const [distance] = flattenPoly.distanceTo(testPoint)
-  return distance < clearance - 0.1
+  const boundaryTolerance =
+    clearance > 0 ? Math.min(0.1, Math.max(clearance * 1e-2, 1e-5)) : 0
+  return distance < clearance - boundaryTolerance
 }
